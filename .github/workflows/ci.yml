@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r app/requirements-dev.txt
+          pip install -r app/backend/requirements.txt
+          pip install -r app/frontend/requirements.txt
+
+      - name: Lint (ruff)
+        run: ruff check app/
+
+      - name: Run backend tests
+        run: pytest app/backend/tests
+
+      - name: Run frontend tests
+        run: pytest app/frontend/tests
+
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pip-audit
+        run: pip install pip-audit
+
+      - name: Audit backend dependencies
+        run: pip-audit -r app/backend/requirements.txt
+
+      - name: Audit frontend dependencies
+        run: pip-audit -r app/frontend/requirements.txt
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [lint-and-test, security-scan]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build backend image
+        run: docker build -t backend:ci app/backend
+
+      - name: Build frontend image
+        run: docker build -t frontend:ci app/frontend
