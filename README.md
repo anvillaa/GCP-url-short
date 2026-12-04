@@ -347,3 +347,21 @@ Durante el desarrollo de este proyecto se utilizó el asistente de inteligencia 
 - **Revisión de diseño:** retroalimentación sobre la estructura del pipeline de integración continua (GitHub Actions) y de los scripts de automatización desarrollados para el ciclo de despliegue y desmantelamiento de la infraestructura.
 
 Las decisiones de arquitectura (selección de Cloud Run, Cloud SQL y Secret Manager como servicios principales), la ejecución de la totalidad de los comandos, la interpretación de los resultados de cada operación de Terraform, y la verificación funcional de la aplicación desplegada fueron realizadas directamente por el autor, quien validó la comprensión de cada componente antes de incorporarlo al proyecto. La herramienta de IA fue empleada como recurso de consulta y revisión, sin que ello sustituyera el trabajo técnico ni el criterio aplicado en la toma de decisiones a lo largo del desarrollo.
+
+## Scripts de automatización
+
+Para simplificar el ciclo de despliegue/apagado de la infraestructura, el proyecto incluye dos scripts en `scripts/`:
+
+### Desplegar todo
+```bash
+./scripts/deploy.sh
+```
+Crea la infraestructura base en Terraform, construye y sube las imágenes Docker a Artifact Registry, y finalmente despliega los servicios de Cloud Run. Incluye reintentos automáticos ante fallos transitorios de red.
+
+### Apagar todo
+```bash
+./scripts/teardown.sh
+```
+Destruye toda la infraestructura gestionada por Terraform (Cloud Run, Cloud SQL, secretos, etc.), evitando costos mientras el proyecto no está en uso. Incluye reintentos automáticos para una condición de carrera conocida al eliminar el usuario de Cloud SQL.
+
+> **Requisitos previos:** tener `gcloud`, `terraform` y `docker` instalados y autenticados (`gcloud auth login`, `gcloud auth application-default login`) contra el proyecto `url-shortener-sn2026`.
