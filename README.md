@@ -335,3 +335,15 @@ incluye revisiones adicionales a las de la tabla. Sacar 100 en el autocalificado
 garantiza la nota final.
 
 Al terminar la evaluación, el proyecto se borra (sección 5).
+
+---
+
+## Uso de Inteligencia Artificial
+
+Durante el desarrollo de este proyecto se utilizó el asistente de inteligencia artificial Claude (Anthropic) como herramienta de apoyo conversacional, con los siguientes propósitos específicos:
+
+- **Comprensión conceptual:** explicación del propósito y las implicaciones de cada recurso de Terraform antes de su implementación, incluyendo las razones detrás de las decisiones de configuración adoptadas.
+- **Diagnóstico de errores:** apoyo en la identificación de la causa raíz de problemas técnicos no familiares, tales como permisos de Identity and Access Management (IAM) faltantes, condiciones de carrera en la eliminación de recursos de Cloud SQL, conflictos de puertos en el entorno Docker sobre WSL, y vulnerabilidades de seguridad reportadas por herramientas de análisis de dependencias (pip-audit).
+- **Revisión de diseño:** retroalimentación sobre la estructura del pipeline de integración continua (GitHub Actions) y de los scripts de automatización desarrollados para el ciclo de despliegue y desmantelamiento de la infraestructura.
+
+Las decisiones de arquitectura (selección de Cloud Run, Cloud SQL y Secret Manager como servicios principales), la ejecución de la totalidad de los comandos, la interpretación de los resultados de cada operación de Terraform, y la verificación funcional de la aplicación desplegada fueron realizadas directamente por el autor, quien validó la comprensión de cada componente antes de incorporarlo al proyecto. La herramienta de IA fue empleada como recurso de consulta y revisión, sin que ello sustituyera el trabajo técnico ni el criterio aplicado en la toma de decisiones a lo largo del desarrollo.
