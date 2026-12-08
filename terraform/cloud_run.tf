@@ -7,7 +7,7 @@ resource "google_cloud_run_v2_service" "backend" {
 
   template {
     containers {
-      image = "us-central1-docker.pkg.dev/${var.project_id}/url-shortener/backend:v1"
+      image = "us-central1-docker.pkg.dev/${var.project_id}/url-shortener/backend:${var.image_tag}"
 
       ports {
         container_port = 8080
@@ -93,7 +93,7 @@ resource "google_cloud_run_v2_service" "frontend" {
 
   template {
     containers {
-      image = "us-central1-docker.pkg.dev/${var.project_id}/url-shortener/frontend:v1"
+      image = "us-central1-docker.pkg.dev/${var.project_id}/url-shortener/frontend:${var.image_tag}"
 
       ports {
         container_port = 8080

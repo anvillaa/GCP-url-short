@@ -9,3 +9,9 @@ variable "region" {
   type        = string
   default     = "us-central1"
 }
+
+variable "image_tag" {
+  description = "Tag de las imágenes de backend y frontend en Artifact Registry"
+  type        = string
+  default     = "v1"
+}
